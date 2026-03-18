@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Счетчик</title>
+<style>
+  /* Центровка по экрану */
+  body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* Линейный градиент фона */
+    background: linear-gradient(135deg, #5bbad5, #2b5797);
+    font-family: Arial, sans-serif;
+  }
+
+  /* Окно результата */
+  #result {
+    font-size: 3rem;
+    width: 150px;
+    text-align: center;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+    color: #000;
+    transition: background-color 0.3s;
+  }
+
+  /* Кнопки */
+  button {
+    font-size: 1.5rem;
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    background: radial-gradient(circle, #ff7f50, #ff4500);
+    transition: background 0.3s, opacity 0.3s;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Окно уведомления */
+  #alert {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<div id="result">0</div>
+
+<div>
+  <button id="minus">Минус</button>
+  <button id="plus">Плюс</button>
+</div>
+
+<div id="alert"></div>
+
+<script>
+  const resultDiv = document.getElementById('result');
+  const plusBtn = document.getElementById('plus');
+  const minusBtn = document.getElementById('minus');
+  const alertDiv = document.getElementById('alert');
+
+  let count = 0;
+
+  function updateUI() {
+    resultDiv.textContent = count;
+
+    // Фон окна результата
+    if (count > 0) resultDiv.style.backgroundColor = 'yellow';
+    else if (count < 0) resultDiv.style.backgroundColor = 'green';
+    else resultDiv.style.backgroundColor = 'red';
+
+    // Блокировка кнопок
+    plusBtn.disabled = count >= 10;
+    minusBtn.disabled = count <= -10;
+
+    // Уведомление при экстремуме
+    if (count === 10 || count === -10) {
+      alertDiv.textContent = "Вы достигли экстремального значения";
+    } else {
+      alertDiv.textContent = "";
+    }
+  }
+
+  // Слушатели кнопок
+  plusBtn.addEventListener('click', () => {
+    count++;
+    updateUI();
+  });
+
+  minusBtn.addEventListener('click', () => {
+    count--;
+    updateUI();
+  });
+
+  // Инициализация UI
+  updateUI();
+</script>
+
+</body>
+</html>
