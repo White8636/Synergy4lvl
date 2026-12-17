@@ -14,14 +14,9 @@ digits = {
     "9": [" ****", "*   *", " ****", "    *", " *** "],
 }
 
-# Ввод данных
-day = int(input("Введите день (1-31): "))
-month = int(input("Введите месяц (1-12): "))
-year = int(input("Введите год: "))
-
 # День недели
 def day_of_week(d, m, y):
-    return datetime(y, m, d).strftime("%A")
+    return ("понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье")[datetime(y, m, d).weekday()]
 
 # Високосный год
 def is_leap_year(y):
@@ -37,16 +32,28 @@ def calculate_age(d, m, y):
 
 # Вывод даты звёздочками
 def print_date_stars(d, m, y):
-    date_str = f"{d:02d}{m:02d}{y}"  # Приведение к формату ддммгггг
+    groups = (f"{d:02d}", f"{m:02d}", f"{y:04d}")
     for i in range(5):
-        line = ""
-        for char in date_str:
-            line += digits[char][i] + "  "
-        print(line)
+        print("    ".join("  ".join(digits[c][i] for c in group) for group in groups))
 
-# Вывод
-print(f"День недели: {day_of_week(day, month, year)}")
-print(f"Високосный год: {'Да' if is_leap_year(year) else 'Нет'}")
-print(f"Возраст: {calculate_age(day, month, year)} лет")
-print("Дата рождения в формате ддммгггг (звёздочки):")
-print_date_stars(day, month, year)
+def main():
+    try:
+        day = int(input("Введите день (1-31): "))
+        month = int(input("Введите месяц (1-12): "))
+        year = int(input("Введите год: "))
+        birth = datetime(year, month, day).date()
+        if birth > datetime.today().date():
+            raise ValueError("Дата рождения не может быть в будущем")
+    except ValueError:
+        print("Ошибка: введите корректную дату рождения, не позднее сегодняшнего дня.")
+        return
+
+    print(f"День недели: {day_of_week(day, month, year)}")
+    print(f"Високосный год: {'Да' if is_leap_year(year) else 'Нет'}")
+    print(f"Возраст: {calculate_age(day, month, year)} лет")
+    print("Дата рождения в формате дд мм гггг (звёздочки):")
+    print_date_stars(day, month, year)
+
+
+if __name__ == "__main__":
+    main()
